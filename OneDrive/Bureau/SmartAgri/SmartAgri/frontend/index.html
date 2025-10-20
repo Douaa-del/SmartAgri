@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartAgri Dashboard</title>
+
+  <!-- 🌿 Bootstrap -->
+  <link 
+    href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+    rel="stylesheet"
+  />
+  <script 
+    src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js">
+  </script>
+
+  <!-- 📈 Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <style>
+    .hidden { display: none; }
+    .alert-hot { border: 2px solid red; }
+    .alert-dry { border: 2px solid blue; }
+  </style>
+</head>
+
+<body class="bg-light">
+
+  <!-- Barre de titre -->
+  <nav class="navbar navbar-expand-lg navbar-dark bg-success">
+    <div class="container-fluid">
+      <span class="navbar-brand mb-0 h1">🌾 AgriTrack</span>
+    </div>
+  </nav>
+
+  <div class="container mt-4">
+    <!-- Section Auth -->
+    <div id="auth-section" class="row justify-content-center">
+      <div class="col-md-6">
+        <div class="card shadow p-4">
+          <h3 class="text-center text-success mb-3">Connexion / Inscription</h3>
+
+          <!-- Inscription -->
+          <input id="registerName" class="form-control mb-2" placeholder="Nom (si inscription)">
+          <input id="registerEmail" class="form-control mb-2" placeholder="Email">
+          <input id="registerPassword" type="password" class="form-control mb-3" placeholder="Mot de passe">
+          <button class="btn btn-outline-success mb-2 w-100" onclick="register()">S'inscrire</button>
+
+          <hr>
+
+          <!-- Connexion -->
+          <input id="loginEmail" class="form-control mb-2" placeholder="Email">
+          <input id="loginPassword" type="password" class="form-control mb-3" placeholder="Mot de passe">
+          <button class="btn btn-success w-100" onclick="login()">Se connecter</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section Dashboard -->
+    <div id="dashboard" class="hidden">
+      <div class="d-flex justify-content-between align-items-center mb-3">
+        <h3 class="text-success">Tableau de bord</h3>
+        <button class="btn btn-danger" onclick="logout()">🚪 Déconnexion</button>
+      </div>
+
+      <!-- Formulaire création de parcelle -->
+      <div class="card shadow mb-4">
+        <div class="card-body">
+          <h5 class="card-title text-success">🌱 Ajouter une parcelle</h5>
+          <div class="row g-2">
+            <div class="col-md-3"><input id="fieldName" class="form-control" placeholder="Nom"></div>
+            <div class="col-md-3"><input id="cropType" class="form-control" placeholder="Culture"></div>
+            <div class="col-md-4"><input id="address" class="form-control" placeholder="Adresse"></div>
+            <div class="col-md-2"><button class="btn btn-success w-100" onclick="createField()">Ajouter</button></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Liste des parcelles -->
+      <div class="card shadow mb-4">
+        <div class="card-body">
+          <h5 class="card-title text-success">📋 Mes parcelles</h5>
+          <div id="fields" class="row gy-3"></div>
+        </div>
+      </div>
+
+      <!-- Section données capteurs -->
+      <div class="card shadow mb-4">
+        <div class="card-body">
+          <h5 class="card-title text-success">🌡 Envoyer une donnée capteur</h5>
+          <div class="row g-2 mb-2">
+            <div class="col-md-4"><input id="sensorFieldId" class="form-control" placeholder="ID parcelle"></div>
+            <div class="col-md-4"><input id="sensorType" class="form-control" placeholder="Type (ex: temperature)"></div>
+            <div class="col-md-3"><input id="sensorValue" class="form-control" placeholder="Valeur"></div>
+            <div class="col-md-1"><button class="btn btn-success w-100" onclick="sendData()">OK</button></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Graphique -->
+      <div class="card shadow">
+        <div class="card-body">
+          <h5 class="card-title text-success">📈 Données capteurs</h5>
+          <div class="input-group mb-3">
+            <input id="queryFieldId" class="form-control" placeholder="ID de la parcelle">
+            <button class="btn btn-outline-success" onclick="getData()">Afficher</button>
+          </div>
+          <canvas id="sensorChart" height="100"></canvas>
+        </div>
+      </div>
+
+      <div class="d-flex gap-2 mt-2">
+        <button class="btn btn-success" onclick="startSimulation()">▶️ Démarrer simulation</button>
+        <button class="btn btn-outline-danger" onclick="stopSimulation()">⏹ Arrêter simulation</button>
+      </div>
+
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
